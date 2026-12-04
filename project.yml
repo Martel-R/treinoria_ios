@@ -1,0 +1,38 @@
+name: TreinorIA
+options:
+  bundleIdPrefix: br.com.raevan
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.4"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "2.15.0"
+    CURRENT_PROJECT_VERSION: "28"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+    INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+    INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
+    INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+
+targets:
+  TreinorIA:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: TreinorIA
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: br.com.raevan.treinoria
+        PRODUCT_NAME: TreinorIA
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "TreinorIA"
+        INFOPLIST_KEY_NSFaceIDUsageDescription: "Utilize o Face ID para desbloquear rapidamente o TreinorIA e acessar seus treinos."
+        INFOPLIST_KEY_NSCameraUsageDescription: "A câmera é utilizada para o Coach IA de Biomecânica 3D e para o Scanner Nutricional de Pratos."
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "A galeria é utilizada para fotos de evolução corporal (Antes & Depois) e avatar do perfil."
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
