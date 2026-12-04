@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-ios:
     runs-on: macos-latest
@@ -17,12 +21,12 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Install XcodeGen & Generate Xcode Project
+      - name: Verify or Generate Xcode Project
         run: |
-          if ! command -v xcodegen &> /dev/null; then
+          if [ ! -f "TreinorIA.xcodeproj/project.pbxproj" ]; then
             brew install xcodegen
+            xcodegen generate
           fi
-          xcodegen generate
           ls -la TreinorIA.xcodeproj
 
       - name: Build TreinorIA iOS App (Release • Generic iOS Device)
